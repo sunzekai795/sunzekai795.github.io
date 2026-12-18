@@ -1,0 +1,39 @@
+/*
+ * Keep the previous/next article navigation inside the article column.
+ *
+ * The theme lays the two links out with flexbox, but its buttons do not
+ * have a shrinkable minimum width. Long Chinese titles can therefore push
+ * the next button outside the content area.
+ */
+.post-page-container .article-content-container .article-nav {
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.post-page-container .article-content-container .article-nav > .article-prev,
+.post-page-container .article-content-container .article-nav > .article-next {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 50%;
+  overflow: hidden;
+}
+
+.post-page-container .article-content-container .article-nav > .article-prev a,
+.post-page-container .article-content-container .article-nav > .article-next a,
+.post-page-container .article-content-container .article-nav > .article-prev .title,
+.post-page-container .article-content-container .article-nav > .article-next .title {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .post-page-container .article-content-container .article-nav {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .post-page-container .article-content-container .article-nav > .article-prev,
+  .post-page-container .article-content-container .article-nav > .article-next {
+    width: 100%;
+    max-width: none;
+  }
+}
