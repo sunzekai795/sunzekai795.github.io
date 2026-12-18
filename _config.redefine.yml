@@ -715,6 +715,8 @@ inject:
         document.addEventListener('swup:page:view', shuffleSubtitle);
       })();
       </script>
+    - |
+      <link rel="stylesheet" href="/css/custom.css">
   # Inject custom footer html code
   footer:
     -
