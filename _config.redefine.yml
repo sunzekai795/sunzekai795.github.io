@@ -716,7 +716,36 @@ inject:
       })();
       </script>
     - |
-      <link rel="stylesheet" href="/css/custom.css">
+      <style id="article-nav-fix">
+      .post-page-container .article-content-container .article-nav {
+        min-width: 0;
+        gap: 0.75rem;
+      }
+      .post-page-container .article-content-container .article-nav > .article-prev,
+      .post-page-container .article-content-container .article-nav > .article-next {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 50%;
+        overflow: hidden;
+      }
+      .post-page-container .article-content-container .article-nav > .article-prev a,
+      .post-page-container .article-content-container .article-nav > .article-next a,
+      .post-page-container .article-content-container .article-nav > .article-prev .title,
+      .post-page-container .article-content-container .article-nav > .article-next .title {
+        min-width: 0;
+      }
+      @media (max-width: 768px) {
+        .post-page-container .article-content-container .article-nav {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .post-page-container .article-content-container .article-nav > .article-prev,
+        .post-page-container .article-content-container .article-nav > .article-next {
+          width: 100%;
+          max-width: none;
+        }
+      }
+      </style>
   # Inject custom footer html code
   footer:
     -
